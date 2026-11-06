@@ -33,6 +33,21 @@ export default function Publications() {
     return (
         <div className="pt-4 space-y-8 mb-20">
             <PublicationEntry
+                name="MEMENTO: Learning Context Management for Long Context Processing Agents"
+                range="Oct. 2026"
+                authors="Yunfan Zhang, Taehoon Hwang, Kathleen McKeown, Smaranda Muresan"
+                venue="arXiv"
+                link="https://arxiv.org/abs/2611.00244"
+            >
+                <p className="text-muted-foreground">
+                    LLM agents processing long inputs must decide what information to retain within a limited context window. We introduce MEMENTO, a long-context agent that learns to compress its history into useful notes through supervised fine-tuning and reinforcement learning. Across four book-level question answering benchmarks, MEMENTO processes books of up to 2.5 million tokens while keeping at most 20,000 tokens in context.
+                </p>
+                <p className="mt-2 text-xs text-muted-foreground">
+                    Co-author.
+                </p>
+            </PublicationEntry>
+
+            <PublicationEntry
                 name="LiveNewsBench: Evaluating LLM Web Search Capabilities with Freshly Curated News"
                 range="Feb. 2026"
                 authors="Yunfan Zhang, Kathleen McKeown, Smaranda Muresan"
