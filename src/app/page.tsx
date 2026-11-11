@@ -42,6 +42,12 @@ function Sidebar() {
 
             <div className="text-sm sm:text-base text-foreground space-y-1.5 text-center lg:text-left">
                 <p>
+                    <span>Member of Technical Staff (soon)</span>
+                    <br />
+                    <span className="text-muted-foreground">@ </span>
+                    <span className="font-semibold text-muted-foreground">Medra</span>
+                </p>
+                <p>
                     <span>Research Assistant</span>
                     <br />
                     <span className="text-muted-foreground">@ </span>
@@ -69,6 +75,12 @@ function Sidebar() {
                 {' '}under{' '}
                 <TextLink href="https://www.cs.columbia.edu/~kathy/">Prof. Kathleen McKeown</TextLink>
                 &apos;s guidance.
+            </p>
+
+            <p className="text-sm text-muted-foreground text-center lg:text-left leading-relaxed">
+                I am also planning on joining{' '}
+                <TextLink href="https://www.medra.ai/">Medra</TextLink>
+                {' '}as a full-time Member of Technical Staff post-graduation.
             </p>
 
             <div className="flex gap-4 justify-center lg:justify-start">
