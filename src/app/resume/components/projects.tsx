@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { FaGithub } from "react-icons/fa";
 import { BiWorld } from "react-icons/bi";
-import ResumeEntry, { type EntryLink } from "./resume-entry";
+import ResumeEntry, { Timeline, type EntryLink } from "./resume-entry";
 
 interface ProjectEntryProps {
     name: string;
@@ -37,7 +37,7 @@ function ProjectEntry({ name, range, repoLink, siteLink, children }: ProjectEntr
 
 export default function Projects() {
     return (
-        <div className="pt-4 space-y-8 mb-20">
+        <Timeline>
             <ProjectEntry
                 name="better-codex"
                 range="Jun. 2026 - Present"
@@ -191,6 +191,6 @@ export default function Projects() {
                     </li>
                 </ul>
             </ProjectEntry>
-        </div>
+        </Timeline>
     );
 }

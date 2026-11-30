@@ -61,10 +61,10 @@ html, body {
   }
 }
 
-html {
+html, .sidebar-scroll {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
-html::-webkit-scrollbar {
+html::-webkit-scrollbar, .sidebar-scroll::-webkit-scrollbar {
   display: none;
 }

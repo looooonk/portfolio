@@ -1,38 +1,6 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
-import { emblems, type Organization } from "./emblems";
-
-interface AwardEntryProps {
-    name: Organization;
-    title: string;
-    issuer: string;
-    year: string;
-    children?: ReactNode;
-}
-
-function AwardEntry({ name, title, issuer, year, children }: AwardEntryProps) {
-    return (
-        <div className="flex gap-4 border-b border-border pb-6 sm:gap-5">
-            <div className="flex-shrink-0 w-10 h-10 relative mt-0.5">
-                <Image
-                    fill
-                    src={emblems[name]}
-                    alt={`${name} emblem`}
-                    className="object-contain"
-                />
-            </div>
-
-            <div className="flex-1 min-w-0">
-                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                    <p className="text-lg font-bold text-foreground">{title}</p>
-                    <p className="text-sm italic text-muted-foreground sm:text-right whitespace-nowrap">{issuer}, {year}</p>
-                </div>
-
-                {children && <p className="mt-1.5 text-muted-foreground">{children}</p>}
-            </div>
-        </div>
-    );
-}
+import ResumeEntry, { Timeline } from "./resume-entry";
+import type { Organization } from "./emblems";
 
 interface Award {
     name: Organization;
@@ -89,18 +57,12 @@ const awards: Award[] = [
 
 export default function Awards() {
     return (
-        <div className="pt-4 space-y-8 mb-20">
-            {awards.map(a => (
-                <AwardEntry
-                    name={a.name}
-                    key={a.title}
-                    title={a.title}
-                    issuer={a.issuer}
-                    year={a.year}
-                >
-                    {a.description}
-                </AwardEntry>
+        <Timeline>
+            {awards.map(({ name, title, issuer, year, description }) => (
+                <ResumeEntry key={title} title={title} emblem={name} range={year} subtitle={issuer}>
+                    <p className="text-muted-foreground">{description}</p>
+                </ResumeEntry>
             ))}
-        </div>
+        </Timeline>
     );
 }

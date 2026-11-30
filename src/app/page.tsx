@@ -6,6 +6,7 @@ import { FaLinkedin, FaGithub } from 'react-icons/fa'
 import { FaOrcid, FaXTwitter } from "react-icons/fa6";
 import { IoDocumentText } from "react-icons/io5";
 import Resume from './resume/resume';
+import EmblemFilters from './resume/components/emblem-filters';
 import ThemeToggle from '@/components/theme-toggle';
 import IconLink from "@/components/icon-link";
 
@@ -40,26 +41,12 @@ function Sidebar() {
                 <div className="h-px w-full bg-border"></div>
             </div>
 
-            <div className="text-sm sm:text-base text-foreground space-y-1.5 text-center lg:text-left">
-                <p>
-                    <span>Member of Technical Staff (soon)</span>
-                    <br />
-                    <span className="text-muted-foreground">@ </span>
-                    <span className="font-semibold text-muted-foreground">Medra</span>
-                </p>
-                <p>
-                    <span>Research Assistant</span>
-                    <br />
-                    <span className="text-muted-foreground">@ </span>
-                    <span className="font-semibold text-muted-foreground">Columbia NLP Lab</span>
-                </p>
-                <p>
-                    <span>Computer Science Undergraduate</span>
-                    <br />
-                    <span className="text-muted-foreground">@ </span>
-                    <span className="font-semibold text-muted-foreground">Columbia University</span>
-                </p>
-            </div>
+            <p className="text-sm sm:text-base text-foreground text-center lg:text-left">
+                Incoming Member of Technical Staff
+                <br />
+                <span className="text-muted-foreground">@ </span>
+                <span className="font-semibold text-muted-foreground">Medra</span>
+            </p>
 
             <p className="text-sm text-muted-foreground font-mono break-words text-center lg:text-left">
                 taehoon.h [at] columbia [dot] edu
@@ -68,17 +55,8 @@ function Sidebar() {
             <p className="text-sm text-muted-foreground text-center lg:text-left leading-relaxed">
                 I am an undergraduate student studying computer science at{' '}
                 <TextLink href="https://www.columbia.edu/">Columbia University</TextLink>
-                . My research focuses on natural language processing, particularly with large language models and reinforcement learning. I am directly advised by PhD candidate{' '}
-                <TextLink href="https://www.yunfanzhang.me/">Yunfan Zhang</TextLink>
-                {' '}at{' '}
-                <TextLink href="https://www.cs.columbia.edu/nlp/index.cgi">Columbia&apos;s NLP Lab</TextLink>
-                {' '}under{' '}
-                <TextLink href="https://www.cs.columbia.edu/~kathy/">Prof. Kathleen McKeown</TextLink>
-                &apos;s guidance.
-            </p>
-
-            <p className="text-sm text-muted-foreground text-center lg:text-left leading-relaxed">
-                I am also planning on joining{' '}
+                . My research focuses on natural language processing, particularly with large language models and reinforcement learning.
+                I am planning on joining{' '}
                 <TextLink href="https://www.medra.ai/">Medra</TextLink>
                 {' '}as a full-time Member of Technical Staff post-graduation.
             </p>
@@ -122,6 +100,7 @@ function Sidebar() {
 export default function Home() {
     return (
         <div className="min-h-screen">
+            <EmblemFilters />
             <ThemeToggle />
 
             {/* Mobile: stacked layout */}
@@ -135,7 +114,7 @@ export default function Home() {
             {/* Desktop: two-column layout with sticky sidebar */}
             <div className="hidden lg:flex min-h-screen">
                 <aside className="w-80 xl:w-96 flex-shrink-0 border-r border-border">
-                    <div className="sticky top-0 h-screen overflow-y-auto flex items-start justify-center px-10 py-10">
+                    <div className="sidebar-scroll sticky top-0 h-screen overflow-y-auto flex items-start justify-center px-10 py-10">
                         <Sidebar />
                     </div>
                 </aside>

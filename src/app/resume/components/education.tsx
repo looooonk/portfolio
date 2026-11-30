@@ -1,53 +1,41 @@
 import type { ReactNode } from "react";
 import Course from "./course";
-import Image from "next/image";
-import { emblems, type Organization } from "./emblems";
+import ResumeEntry, { Timeline } from "./resume-entry";
+import type { Organization } from "./emblems";
 
 interface EducationEntryProps {
     name: Organization;
     location: string;
     degreeOrNotes: string;
     range: string;
+    active?: boolean;
     children?: ReactNode;
 }
 
-function EducationEntry({ name, location, degreeOrNotes, range, children }: EducationEntryProps) {
+function EducationEntry({ name, location, degreeOrNotes, range, active, children }: EducationEntryProps) {
     return (
-        <div className="flex gap-4 border-b border-border pb-6 sm:gap-5">
-            <div className="flex-shrink-0 w-10 h-10 relative mt-0.5">
-                <Image
-                    fill
-                    src={emblems[name]}
-                    alt={`${name} emblem`}
-                    className="object-contain"
-                />
-            </div>
-
-            <div className="flex-1 min-w-0">
-                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                    <h3 className="text-lg font-bold text-foreground">{name}</h3>
-                    <p className="text-sm text-muted-foreground sm:text-right whitespace-nowrap">{location}</p>
-                </div>
-
-                <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between mt-0.5">
-                    <p className="text-muted-foreground whitespace-pre-line">{degreeOrNotes}</p>
-                    <p className="text-sm text-muted-foreground sm:text-right whitespace-nowrap">{range}</p>
-                </div>
-
-                {children && <div className="mt-3">{children}</div>}
-            </div>
-        </div>
+        <ResumeEntry
+            title={name}
+            emblem={name}
+            range={range}
+            active={active}
+            subtitle={degreeOrNotes}
+            location={location}
+        >
+            {children}
+        </ResumeEntry>
     );
 }
 
 export default function Education() {
     return (
-        <div className="pt-4 space-y-8 mb-20">
+        <Timeline>
             <EducationEntry
                 name="Columbia University"
                 location="New York, NY"
                 degreeOrNotes="B.S. in Computer Science, Fu Foundation School of Engineering and Applied Science"
-                range="Aug. 2025 - May 2027 (exp.)"
+                range="Aug. 2025 - May 2027"
+                active
             >
                 <div className="space-y-2">
                     <div className="flex flex-col gap-2 pt-1 sm:flex-row sm:items-baseline sm:gap-6">
@@ -62,7 +50,7 @@ export default function Education() {
                         <span className="font-semibold sm:whitespace-nowrap">
                             Relevant Courses:
                         </span>
-                        <div className="mt-1 flex-1 max-w-full break-words sm:mt-0 sm:ml-2 sm:max-w-[60%] text-sm sm:text-base">
+                        <div className="mt-1 flex-1 min-w-0 sm:mt-0 sm:ml-2 text-sm sm:text-base">
                             <Course name="Computer Science Theory" code="COMS W3261" semester="Took Fall 2025" grade="A+"/>, {" "}
                             <Course name="Programming Languages and Translators" code="COMS W4115" semester="Took Fall 2025" grade="A"/>, {" "}
                             <Course name="Introduction to Databases" code="COMS W4111" semester="Took Fall 2025" grade="A+"/>, {" "}
@@ -98,7 +86,7 @@ export default function Education() {
                         <span className="font-semibold sm:whitespace-nowrap">
                             Relevant Courses:
                         </span>
-                        <div className="mt-1 flex-1 max-w-full break-words sm:mt-0 sm:ml-2 sm:max-w-[60%] text-sm sm:text-base">
+                        <div className="mt-1 flex-1 min-w-0 sm:mt-0 sm:ml-2 text-sm sm:text-base">
                             <Course name="Probability" code="MA 41600" semester="Took Spring 2024" grade="A+" />, {" "}
                             <Course name="Linear Algebra" code="MA 26500" semester="Took Fall 2023" grade="A+" />, {" "}
                             <Course name="Quantum ML Research" code="PHYS 49000ZF" semester="Took Spring 2024" grade="A+" />, {" "}
@@ -116,6 +104,6 @@ export default function Education() {
                     </div>
                 </div>
             </EducationEntry>
-        </div>
+        </Timeline>
     );
 }

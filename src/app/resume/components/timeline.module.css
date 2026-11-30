@@ -1,0 +1,115 @@
+.entry {
+    --rail-x: 0.375rem;
+    --date-center: 0.625rem;
+    --entry-gap: 2.5rem;
+    --rail-color: hsl(var(--muted-foreground) / 0.45);
+    position: relative;
+    padding-inline-start: 1.75rem;
+    padding-bottom: var(--entry-gap);
+}
+
+.entry:last-child {
+    --tail-length: calc(var(--entry-gap) * 0.3);
+    padding-bottom: var(--tail-length);
+}
+
+/* Each segment joins this date's marker to the next, regardless of entry height. */
+.entry::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: var(--rail-x);
+    top: var(--date-center);
+    height: 100%;
+    width: 1px;
+    background: var(--rail-color);
+}
+
+.entry:last-child::before {
+    height: auto;
+    bottom: 0;
+    background: linear-gradient(to bottom, var(--rail-color) calc(100% - var(--tail-length)), transparent);
+}
+
+.entry::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: var(--rail-x);
+    top: var(--date-center);
+    transform: translate(-50%, -50%);
+    width: 0.625rem;
+    height: 0.625rem;
+    border: 1.5px solid hsl(var(--muted-foreground));
+    border-radius: 50%;
+    background: hsl(var(--background));
+}
+
+.entry[data-active="true"]::after {
+    background: hsl(var(--foreground));
+    border-color: hsl(var(--foreground));
+}
+
+.header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+        "emblem title"
+        "emblem subtitle"
+        ".      location";
+}
+
+.emblem {
+    --side-margin: 0.375rem;
+    grid-area: emblem;
+    margin-inline: var(--side-margin);
+    translate: calc(-0.3 * var(--side-margin)) 0;
+    @apply size-[37.4px] place-self-center object-contain;
+}
+
+.emblem[data-organization="Asteromorph"] {
+    filter: url("#asteromorph-cutout");
+}
+
+:global(.dark) .emblem[data-organization="Asteromorph"] {
+    filter: url("#asteromorph-cutout") invert(1);
+}
+
+:global(.dark) .emblem:is([data-organization="Quantum Research Sciences"], [data-organization="Pohang University"]) {
+    filter: url("#emblem-white-ink");
+}
+
+.title {
+    grid-area: title;
+    @apply flex items-baseline gap-2.5;
+}
+
+.subtitle {
+    grid-area: subtitle;
+    @apply mt-1 flex items-center gap-2 text-muted-foreground;
+}
+
+.location {
+    grid-area: location;
+    @apply mt-0.5 text-sm italic text-muted-foreground;
+}
+
+@media (min-width: 640px) {
+    .entry {
+        padding-inline-start: 2.25rem;
+    }
+
+    .header {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas:
+            "emblem title    title"
+            "emblem subtitle location";
+    }
+
+    .emblem {
+        --side-margin: 0.5rem;
+        @apply size-[44.2px];
+    }
+
+    .location {
+        @apply ml-5 mt-1 self-baseline;
+    }
+}

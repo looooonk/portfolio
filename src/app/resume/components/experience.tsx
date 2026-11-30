@@ -1,7 +1,7 @@
 import { FaGithub } from "react-icons/fa";
 import { BiWorld } from "react-icons/bi";
 import type { ReactNode } from "react";
-import ResumeEntry, { type EntryLink } from "./resume-entry";
+import ResumeEntry, { Timeline, type EntryLink } from "./resume-entry";
 import type { Organization } from "./emblems";
 
 interface ExperienceEntryProps {
@@ -55,7 +55,7 @@ function ExperienceEntry({
 
 export default function Experience() {
     return (
-        <div className="pt-4 space-y-8 mb-20">
+        <Timeline>
             <ExperienceEntry
                 title="Teaching Assistant"
                 organization="Columbia University"
@@ -203,6 +203,6 @@ export default function Experience() {
                     </li>
                 </ul>
             </ExperienceEntry>
-        </div>
+        </Timeline>
     );
 }

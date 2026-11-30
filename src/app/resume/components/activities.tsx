@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { FaGithub } from "react-icons/fa";
-import ResumeEntry, { type EntryLink } from "./resume-entry";
+import ResumeEntry, { Timeline, type EntryLink } from "./resume-entry";
 
 interface ActivityEntryProps {
     name: string;
@@ -31,7 +31,7 @@ function ActivityEntry({ name, range, institution, location, repoLink, children 
 
 export default function Activities() {
     return (
-        <div className="pt-4 space-y-8 mb-20">
+        <Timeline>
             <ActivityEntry
                 name="Purdue Hackers Member"
                 range="Jan. 2025 - May 2025"
@@ -102,6 +102,6 @@ export default function Activities() {
                     </li>
                 </ul>
             </ActivityEntry>
-        </div>
+        </Timeline>
     );
 }

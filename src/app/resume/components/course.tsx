@@ -17,7 +17,7 @@ const gradeColors: Record<string, string> = {
 export default function Course({ name, code, semester, grade }: CourseProps) {
     return (
         <HoverCard openDelay={50} closeDelay={50}>
-            <HoverCardTrigger className="cursor-default whitespace-nowrap">
+            <HoverCardTrigger className="cursor-default">
                 {name}
             </HoverCardTrigger>
             <HoverCardContent className="w-auto text-sm">

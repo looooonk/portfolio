@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { IoDocumentText } from "react-icons/io5";
-import ResumeEntry, { type EntryLink } from "./resume-entry";
+import ResumeEntry, { Timeline, type EntryLink } from "./resume-entry";
 
 interface PublicationEntryProps {
     name: string;
@@ -31,7 +31,7 @@ function PublicationEntry({ name, range, authors, venue, link, children }: Publi
 
 export default function Publications() {
     return (
-        <div className="pt-4 space-y-8 mb-20">
+        <Timeline>
             <PublicationEntry
                 name="MEMENTO: Learning Context Management for Long Context Processing Agents"
                 range="Oct. 2026"
@@ -76,6 +76,6 @@ export default function Publications() {
                     Co-author.
                 </p>
             </PublicationEntry>
-        </div>
+        </Timeline>
     );
 }

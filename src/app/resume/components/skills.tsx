@@ -49,7 +49,7 @@ const skillCategories: SkillCategory[] = [
 
 function SkillCategorySection({ title, items }: SkillCategory) {
     return (
-        <div className="border-b border-border pb-6">
+        <section>
             <h3 className="font-bold text-foreground mb-3">{title}</h3>
             <div className="flex flex-wrap gap-2">
                 {items.map(item => (
@@ -61,7 +61,7 @@ function SkillCategorySection({ title, items }: SkillCategory) {
                     </span>
                 ))}
             </div>
-        </div>
+        </section>
     );
 }
 
