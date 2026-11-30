@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Children, type ReactNode } from "react";
 import Image from "next/image";
 import IconLink from "@/components/icon-link";
 import { emblems, type Organization } from "./emblems";
@@ -39,8 +39,20 @@ function EntryLinks({ links }: { links: EntryLink[] }) {
     );
 }
 
+export function ResumeList({ children, className }: { children: ReactNode; className: string }) {
+    return (
+        <ol role="list" className={`mb-20 pt-4 ${className}`}>
+            {Children.map(children, (entry, index) => (
+                <li className={styles.item} style={{ animationDelay: `${index * 112}ms` }}>
+                    {entry}
+                </li>
+            ))}
+        </ol>
+    );
+}
+
 export function Timeline({ children }: { children: ReactNode }) {
-    return <ol role="list" className="mb-20 max-w-4xl pt-4">{children}</ol>;
+    return <ResumeList className="max-w-4xl">{children}</ResumeList>;
 }
 
 export default function ResumeEntry({
@@ -55,7 +67,7 @@ export default function ResumeEntry({
     children,
 }: ResumeEntryProps) {
     return (
-        <li className={styles.entry} data-active={active}>
+        <article className={styles.entry} data-active={active}>
             <p className="mb-1.5 text-sm leading-5">
                 {range.replace(" - ", " – ")}
             </p>
@@ -83,6 +95,6 @@ export default function ResumeEntry({
                 {location && <p className={styles.location}>{location}</p>}
             </div>
             {children && <div className="mt-3">{children}</div>}
-        </li>
+        </article>
     );
 }

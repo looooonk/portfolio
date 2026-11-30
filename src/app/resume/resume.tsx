@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 import Education from "./components/education";
@@ -34,8 +34,21 @@ const tabContent: Record<TabKey, ReactNode> = {
     skills: <Skills />,
 };
 
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+
+function subscribeToReducedMotion(onChange: () => void) {
+    const preference = window.matchMedia(reducedMotionQuery);
+    preference.addEventListener("change", onChange);
+    return () => preference.removeEventListener("change", onChange);
+}
+
 export default function Resume() {
     const [activeTab, setActiveTab] = useState<TabKey>("education");
+    const reduceMotion = useSyncExternalStore(
+        subscribeToReducedMotion,
+        () => window.matchMedia(reducedMotionQuery).matches,
+        () => false,
+    );
 
     return (
         <div className="text-foreground flex flex-col px-6 sm:px-10 lg:px-10 xl:px-14 pt-8 lg:pt-10">
@@ -74,17 +87,19 @@ export default function Resume() {
             </nav>
 
             <div className="pt-6">
-                <AnimatePresence mode="wait">
-                    <motion.div
-                        key={activeTab}
-                        initial={{ opacity: 0, y: -4 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 4 }}
-                        transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-                    >
-                        {tabContent[activeTab]}
-                    </motion.div>
-                </AnimatePresence>
+                {reduceMotion ? tabContent[activeTab] : (
+                    <AnimatePresence mode="wait" initial={false}>
+                        <motion.div
+                            key={activeTab}
+                            initial={{ opacity: 1, y: -8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: 8 }}
+                            transition={{ duration: 0.48, ease: [0.4, 0, 0.2, 1] }}
+                        >
+                            {tabContent[activeTab]}
+                        </motion.div>
+                    </AnimatePresence>
+                )}
             </div>
         </div>
     );

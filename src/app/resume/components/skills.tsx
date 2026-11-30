@@ -1,3 +1,5 @@
+import { ResumeList } from "./resume-entry";
+
 interface SkillCategory {
     title: string;
     items: string[];
@@ -67,10 +69,10 @@ function SkillCategorySection({ title, items }: SkillCategory) {
 
 export default function Skills() {
     return (
-        <div className="pt-4 space-y-8 mb-20">
+        <ResumeList className="space-y-8">
             {skillCategories.map(category => (
                 <SkillCategorySection key={category.title} {...category} />
             ))}
-        </div>
+        </ResumeList>
     );
 }
