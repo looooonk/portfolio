@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { FaGithub } from "react-icons/fa";
-import { BiWorld } from "react-icons/bi";
+import { githubIcon, globeIcon } from "./link-icons";
 import ResumeEntry, { Timeline, type EntryLink } from "./resume-entry";
 
 interface ProjectEntryProps {
@@ -17,14 +16,14 @@ function ProjectEntry({ name, range, repoLink, siteLink, children }: ProjectEntr
         links.push({
             href: repoLink,
             label: `${name} repository`,
-            icon: <FaGithub size={16} />,
+            icon: githubIcon,
         });
     }
     if (siteLink) {
         links.push({
             href: siteLink,
             label: `${name} website`,
-            icon: <BiWorld size={14} />,
+            icon: globeIcon,
         });
     }
 

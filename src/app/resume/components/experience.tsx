@@ -1,7 +1,6 @@
-import { FaGithub } from "react-icons/fa";
-import { BiWorld } from "react-icons/bi";
 import type { ReactNode } from "react";
-import ResumeEntry, { Timeline, type EntryLink } from "./resume-entry";
+import { githubIcon, globeIcon } from "./link-icons";
+import ResumeEntry, { Timeline, type EntryLink, type EntryStatus } from "./resume-entry";
 import type { Organization } from "./emblems";
 
 interface ExperienceEntryProps {
@@ -9,6 +8,7 @@ interface ExperienceEntryProps {
     organization: Organization;
     location: string;
     range: string;
+    status?: EntryStatus;
     organizationLink?: string;
     repoLink?: string;
     children?: ReactNode;
@@ -19,6 +19,7 @@ function ExperienceEntry({
     organization,
     location,
     range,
+    status,
     organizationLink,
     repoLink,
     children,
@@ -28,14 +29,14 @@ function ExperienceEntry({
         links.push({
             href: organizationLink,
             label: `${organization} website`,
-            icon: <BiWorld size={14} />,
+            icon: globeIcon,
         });
     }
     if (repoLink) {
         links.push({
             href: repoLink,
             label: `${title} repository`,
-            icon: <FaGithub size={16} />,
+            icon: githubIcon,
         });
     }
 
@@ -43,6 +44,7 @@ function ExperienceEntry({
         <ResumeEntry
             title={title}
             range={range}
+            status={status}
             emblem={organization}
             subtitle={<span className="italic">{organization}</span>}
             subtitleLinks={links}
@@ -56,6 +58,18 @@ function ExperienceEntry({
 export default function Experience() {
     return (
         <Timeline>
+            <ExperienceEntry
+                title="Member of Technical Staff"
+                organization="Medra"
+                organizationLink="https://www.medra.ai/"
+                location="San Francisco, CA"
+                range="Jun. 2027"
+                status="upcoming"
+            >
+                <ul className="list-disc pl-5">
+                    <li>Planning to work on post-training to build more capable physical and scientific AI systems.</li>
+                </ul>
+            </ExperienceEntry>
             <ExperienceEntry
                 title="Teaching Assistant"
                 organization="Columbia University"

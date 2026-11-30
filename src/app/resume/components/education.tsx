@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Course from "./course";
-import ResumeEntry, { Timeline } from "./resume-entry";
+import ResumeEntry, { Timeline, type EntryStatus } from "./resume-entry";
 import type { Organization } from "./emblems";
 
 interface EducationEntryProps {
@@ -8,17 +8,17 @@ interface EducationEntryProps {
     location: string;
     degreeOrNotes: string;
     range: string;
-    active?: boolean;
+    status?: EntryStatus;
     children?: ReactNode;
 }
 
-function EducationEntry({ name, location, degreeOrNotes, range, active, children }: EducationEntryProps) {
+function EducationEntry({ name, location, degreeOrNotes, range, status, children }: EducationEntryProps) {
     return (
         <ResumeEntry
             title={name}
             emblem={name}
             range={range}
-            active={active}
+            status={status}
             subtitle={degreeOrNotes}
             location={location}
         >
@@ -35,7 +35,7 @@ export default function Education() {
                 location="New York, NY"
                 degreeOrNotes="B.S. in Computer Science, Fu Foundation School of Engineering and Applied Science"
                 range="Aug. 2025 - May 2027"
-                active
+                status="active"
             >
                 <div className="space-y-2">
                     <div className="flex flex-col gap-2 pt-1 sm:flex-row sm:items-baseline sm:gap-6">

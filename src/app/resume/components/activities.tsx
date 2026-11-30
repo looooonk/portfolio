@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { FaGithub } from "react-icons/fa";
+import { githubIcon } from "./link-icons";
 import ResumeEntry, { Timeline, type EntryLink } from "./resume-entry";
 
 interface ActivityEntryProps {
@@ -13,7 +13,7 @@ interface ActivityEntryProps {
 
 function ActivityEntry({ name, range, institution, location, repoLink, children }: ActivityEntryProps) {
     const links: EntryLink[] = repoLink
-        ? [{ href: repoLink, label: `${name} repository`, icon: <FaGithub size={16} /> }]
+        ? [{ href: repoLink, label: `${name} repository`, icon: githubIcon }]
         : [];
 
     return (

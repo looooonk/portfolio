@@ -6,6 +6,7 @@
 export const emblems = {
     "Asteromorph": "/emblems/asteromorph.png",
     "Columbia University": "/emblems/columbia.png",
+    "Medra": "/emblems/medra.svg",
     "Microsoft": "/emblems/microsoft.png",
     "Pohang University": "/emblems/postech.png",
     "Purdue University": "/emblems/purdue.png",

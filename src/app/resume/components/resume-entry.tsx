@@ -10,10 +10,12 @@ export interface EntryLink {
     icon: ReactNode;
 }
 
+export type EntryStatus = "upcoming" | "active" | "past";
+
 interface ResumeEntryProps {
     title: string;
     range: string;
-    active?: boolean;
+    status?: EntryStatus;
     emblem?: Organization;
     titleLinks?: EntryLink[];
     subtitle?: ReactNode;
@@ -58,7 +60,7 @@ export function Timeline({ children }: { children: ReactNode }) {
 export default function ResumeEntry({
     title,
     range,
-    active = range.endsWith(" - Present"),
+    status = range.endsWith(" - Present") ? "active" : "past",
     emblem,
     titleLinks,
     subtitle,
@@ -67,7 +69,7 @@ export default function ResumeEntry({
     children,
 }: ResumeEntryProps) {
     return (
-        <article className={styles.entry} data-active={active}>
+        <article className={styles.entry} data-status={status}>
             <p className="mb-1.5 text-sm leading-5">
                 {range.replace(" - ", " – ")}
             </p>

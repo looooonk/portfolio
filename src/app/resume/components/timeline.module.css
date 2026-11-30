@@ -58,9 +58,17 @@
     background: hsl(var(--background));
 }
 
-.entry[data-active="true"]::after {
+.entry[data-status="active"]::after {
     background: hsl(var(--foreground));
     border-color: hsl(var(--foreground));
+}
+
+.entry[data-status="upcoming"]::before {
+    background: repeating-linear-gradient(to bottom, var(--rail-color) 0 4px, transparent 4px 11px);
+}
+
+.entry[data-status="upcoming"]::after {
+    border-style: dashed;
 }
 
 .header {
@@ -88,18 +96,28 @@
     filter: url("#asteromorph-cutout") invert(1);
 }
 
+:global(.dark) .emblem[data-organization="Medra"] {
+    filter: invert(1);
+}
+
 :global(.dark) .emblem:is([data-organization="Quantum Research Sciences"], [data-organization="Pohang University"]) {
     filter: url("#emblem-white-ink");
 }
 
 .title {
     grid-area: title;
-    @apply flex items-baseline gap-2.5;
+    @apply flex items-center gap-2.5;
 }
 
 .subtitle {
     grid-area: subtitle;
     @apply mt-1 flex items-center gap-2 text-muted-foreground;
+}
+
+/* The serif letters sit slightly below the center of their line box. */
+.title > a,
+.subtitle > a {
+    translate: 0 1px;
 }
 
 .location {
