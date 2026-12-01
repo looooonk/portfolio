@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from "react";
 import { ResumeList } from "./resume-entry";
 
 interface SkillCategory {
@@ -57,6 +58,7 @@ function SkillCategorySection({ title, items }: SkillCategory) {
                 {items.map(item => (
                     <span
                         key={item}
+                        data-skill
                         className="text-sm px-2.5 py-1 rounded border border-border bg-secondary text-foreground"
                     >
                         {item}
@@ -68,8 +70,33 @@ function SkillCategorySection({ title, items }: SkillCategory) {
 }
 
 export default function Skills() {
+    const listRef = useRef<HTMLOListElement>(null);
+
+    useLayoutEffect(() => {
+        const list = listRef.current;
+        if (!list || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const bounds = list.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
+
+        // Use the wrapped positions so each row starts while the row above is still fading in.
+        const animations = Array.from(list.querySelectorAll("[data-skill]"), skill => {
+            const { left, top } = skill.getBoundingClientRect();
+            const horizontalDelay = 180 * (left - bounds.left) / bounds.width;
+            const verticalDelay = 440 * (top - bounds.top) / bounds.height;
+            return skill.animate([{ opacity: 0 }, { opacity: 1 }], {
+                delay: horizontalDelay + verticalDelay,
+                duration: 280,
+                easing: "ease-out",
+                fill: "backwards",
+            });
+        });
+
+        return () => animations.forEach(animation => animation.cancel());
+    }, []);
+
     return (
-        <ResumeList className="space-y-8">
+        <ResumeList ref={listRef} className="space-y-8">
             {skillCategories.map(category => (
                 <SkillCategorySection key={category.title} {...category} />
             ))}

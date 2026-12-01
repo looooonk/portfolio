@@ -1,4 +1,4 @@
-import { Children, type ReactNode } from "react";
+import { Children, type ReactNode, type Ref } from "react";
 import Image from "next/image";
 import IconLink from "@/components/icon-link";
 import { emblems, type Organization } from "./emblems";
@@ -41,9 +41,15 @@ function EntryLinks({ links }: { links: EntryLink[] }) {
     );
 }
 
-export function ResumeList({ children, className }: { children: ReactNode; className: string }) {
+interface ResumeListProps {
+    children: ReactNode;
+    className: string;
+    ref?: Ref<HTMLOListElement>;
+}
+
+export function ResumeList({ children, className, ref }: ResumeListProps) {
     return (
-        <ol role="list" className={`mb-20 pt-4 ${className}`}>
+        <ol ref={ref} role="list" className={`mb-20 pt-4 ${className}`}>
             {Children.map(children, (entry, index) => (
                 <li className={styles.item} style={{ animationDelay: `${index * 112}ms` }}>
                     {entry}
