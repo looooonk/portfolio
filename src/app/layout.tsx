@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Analytics } from '@vercel/analytics/next'
 import '../styles/globals.css'
 
 export const metadata = {
@@ -9,10 +10,7 @@ export const metadata = {
 // Runs before hydration so the correct theme paints on first load.
 const themeScript = `
 (() => {
-  const saved = localStorage.getItem('theme');
-  const hasSaved = saved === 'dark' || saved === 'light';
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const theme = hasSaved ? saved : (prefersDark ? 'dark' : 'light');
+  const theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
   const root = document.documentElement;
   root.classList.toggle('dark', theme === 'dark');
   root.style.colorScheme = theme;
@@ -21,12 +19,13 @@ const themeScript = `
 
 export default function RootLayout({ children }: { children: ReactNode }) {
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html lang="en" className="dark" style={{ colorScheme: 'dark' }} suppressHydrationWarning>
             <head>
                 <script dangerouslySetInnerHTML={{ __html: themeScript }} />
             </head>
             <body>
                 {children}
+                <Analytics />
             </body>
         </html>
     );

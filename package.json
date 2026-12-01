@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@radix-ui/react-hover-card": "^1.1.4",
+    "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
     "framer-motion": "^12.23.12",
     "lucide-react": "^0.462.0",

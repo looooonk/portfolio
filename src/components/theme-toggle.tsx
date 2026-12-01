@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 type Theme = "light" | "dark";
 
 const THEME_KEY = "theme";
-const DARK_MEDIA_QUERY = "(prefers-color-scheme: dark)";
 
 function applyTheme(theme: Theme) {
     const root = document.documentElement;
@@ -15,39 +14,16 @@ function applyTheme(theme: Theme) {
 }
 
 export default function ThemeToggle() {
-    const [theme, setTheme] = useState<Theme>("light");
+    const [theme, setTheme] = useState<Theme>("dark");
 
     useEffect(() => {
-        let media: MediaQueryList | undefined;
-        let onChange: ((event: MediaQueryListEvent) => void) | undefined;
-
         const frame = window.requestAnimationFrame(() => {
-            const saved = localStorage.getItem(THEME_KEY);
-            if (saved === "dark" || saved === "light") {
-                setTheme(saved);
-                applyTheme(saved);
-                return;
-            }
-
-            // No saved preference: follow the system theme, live.
-            media = window.matchMedia(DARK_MEDIA_QUERY);
-            const followSystem = (matchesDark: boolean) => {
-                const next: Theme = matchesDark ? "dark" : "light";
-                setTheme(next);
-                applyTheme(next);
-            };
-            followSystem(media.matches);
-
-            onChange = (event: MediaQueryListEvent) => followSystem(event.matches);
-            media.addEventListener("change", onChange);
+            const saved = localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark";
+            applyTheme(saved);
+            setTheme(saved);
         });
 
-        return () => {
-            window.cancelAnimationFrame(frame);
-            if (media && onChange) {
-                media.removeEventListener("change", onChange);
-            }
-        };
+        return () => window.cancelAnimationFrame(frame);
     }, []);
 
     const toggleTheme = () => {
