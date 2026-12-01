@@ -112,7 +112,7 @@ export default function Home() {
             </div>
 
             {/* Desktop: two-column layout with sticky sidebar */}
-            <div className="hidden lg:flex min-h-screen">
+            <div className="mx-auto hidden min-h-screen max-w-[88rem] lg:flex">
                 <aside className="w-80 xl:w-96 flex-shrink-0 border-r border-border">
                     <div className="sidebar-scroll sticky top-0 h-screen overflow-y-auto flex items-start justify-center px-10 py-10">
                         <Sidebar />

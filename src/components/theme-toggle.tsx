@@ -41,7 +41,7 @@ export default function ThemeToggle() {
             onClick={toggleTheme}
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className="fixed right-4 top-4 z-50 inline-flex items-center gap-2 rounded border border-border bg-background px-3 py-1.5 text-sm text-foreground hover:bg-secondary"
+            className="fixed right-4 top-4 z-50 inline-flex items-center gap-2 rounded border border-border bg-background px-3 py-1.5 text-sm text-foreground hover:bg-secondary [@media(min-width:88rem)]:right-[calc((100%_-_88rem)/2_+_3.5rem)]"
         >
             {isDark ? <Sun size={14} /> : <Moon size={14} />}
             <span>{isDark ? "Light" : "Dark"}</span>
