@@ -76,8 +76,14 @@ export default function ResumeEntry({
 }: ResumeEntryProps) {
     return (
         <article className={styles.entry} data-status={status}>
-            <p className="mb-1.5 text-sm leading-5">
-                {range.replace(" - ", " – ")}
+            <p className="mb-1.5 flex flex-wrap items-baseline gap-x-2 text-sm leading-5">
+                <span>{range.replace(" - ", " – ")}</span>
+                {location && (
+                    <span className="text-muted-foreground">
+                        <span aria-hidden="true" className="mr-2">·</span>
+                        {location}
+                    </span>
+                )}
             </p>
             <div className={styles.header}>
                 {emblem && (
@@ -100,7 +106,6 @@ export default function ResumeEntry({
                         {subtitleLinks && <EntryLinks links={subtitleLinks} />}
                     </div>
                 )}
-                {location && <p className={styles.location}>{location}</p>}
             </div>
             {children && <div className="mt-3">{children}</div>}
         </article>

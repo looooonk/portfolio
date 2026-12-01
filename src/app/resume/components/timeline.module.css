@@ -76,8 +76,7 @@
     grid-template-columns: auto minmax(0, 1fr);
     grid-template-areas:
         "emblem title"
-        "emblem subtitle"
-        ".      location";
+        "emblem subtitle";
 }
 
 .emblem {
@@ -120,29 +119,13 @@
     translate: 0 1px;
 }
 
-.location {
-    grid-area: location;
-    @apply mt-0.5 text-sm italic text-muted-foreground;
-}
-
 @media (min-width: 640px) {
     .entry {
         padding-inline-start: 2.25rem;
     }
 
-    .header {
-        grid-template-columns: auto minmax(0, 1fr) auto;
-        grid-template-areas:
-            "emblem title    title"
-            "emblem subtitle location";
-    }
-
     .emblem {
         --side-margin: 0.5rem;
         @apply size-[44.2px];
-    }
-
-    .location {
-        @apply ml-5 mt-1 self-baseline;
     }
 }
