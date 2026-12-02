@@ -3,6 +3,7 @@ import Image from "next/image";
 import IconLink from "@/components/icon-link";
 import { emblems, type Organization } from "./emblems";
 import styles from "./timeline.module.css";
+import { itemStep } from "./fade";
 
 export interface EntryLink {
     href: string;
@@ -51,7 +52,7 @@ export function ResumeList({ children, className, ref }: ResumeListProps) {
     return (
         <ol ref={ref} role="list" className={`mb-20 pt-4 ${className}`}>
             {Children.map(children, (entry, index) => (
-                <li className={styles.item} style={{ animationDelay: `${index * 112}ms` }}>
+                <li className={styles.item} style={itemStep(index)}>
                     {entry}
                 </li>
             ))}

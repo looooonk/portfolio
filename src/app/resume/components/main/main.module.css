@@ -1,0 +1,25 @@
+.activity {
+    container-type: inline-size;
+}
+
+.intro {
+    composes: item from "../fade.module.css";
+    --fade-duration: 280ms;
+}
+
+.calendar {
+    composes: item from "../fade.module.css";
+    --fade-duration: 280ms;
+}
+
+.feeds {
+    display: grid;
+    gap: 2rem;
+}
+
+@container (min-width: 40rem) {
+    .feeds {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: clamp(1.5rem, 4cqw, 2.75rem);
+    }
+}

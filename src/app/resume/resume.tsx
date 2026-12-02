@@ -3,6 +3,8 @@
 import type { ReactNode } from "react";
 import { useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { House } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 import Education from "./components/education";
 import Experience from "./components/experience";
@@ -13,6 +15,7 @@ import Skills from "./components/skills";
 import Publications from "./components/publications";
 
 const tabs = [
+    { key: "main", label: "Main" },
     { key: "education", label: "Education" },
     { key: "experience", label: "Experience" },
     { key: "projects", label: "Projects" },
@@ -24,7 +27,7 @@ const tabs = [
 
 type TabKey = (typeof tabs)[number]["key"];
 
-const tabContent: Record<TabKey, ReactNode> = {
+const tabContent: Record<Exclude<TabKey, "main">, ReactNode> = {
     education: <Education />,
     experience: <Experience />,
     projects: <Projects />,
@@ -42,52 +45,41 @@ function subscribeToReducedMotion(onChange: () => void) {
     return () => preference.removeEventListener("change", onChange);
 }
 
-export default function Resume() {
-    const [activeTab, setActiveTab] = useState<TabKey>("education");
+export default function Resume({ main }: { main: ReactNode }) {
+    const [activeTab, setActiveTab] = useState<TabKey>("main");
     const reduceMotion = useSyncExternalStore(
         subscribeToReducedMotion,
         () => window.matchMedia(reducedMotionQuery).matches,
         () => false,
     );
 
-    return (
-        <div className="text-foreground flex flex-col px-6 sm:px-10 lg:px-10 xl:px-14 pt-8 lg:pt-10">
-            {/* Desktop tabs */}
-            <nav className="hidden lg:flex border-b border-border flex-wrap">
-                {tabs.map(({ key, label }) => (
-                    <button
-                        key={key}
-                        onClick={() => setActiveTab(key)}
-                        className={`px-4 py-2.5 text-sm font-medium -mb-px border-b-2 transition-colors ${
-                            activeTab === key
-                                ? "border-foreground text-foreground"
-                                : "border-transparent text-muted-foreground hover:text-foreground hover:border-border"
-                        }`}
-                    >
-                        {label}
-                    </button>
-                ))}
-            </nav>
+    const content = activeTab === "main" ? main : tabContent[activeTab];
 
-            {/* Mobile tabs */}
-            <nav className="lg:hidden grid grid-cols-2 sm:grid-cols-3 gap-1 border border-border rounded-md p-1 bg-secondary">
+    return (
+        <div className="text-foreground flex flex-col px-6 sm:px-10 xl:px-14 pt-8 lg:pt-14">
+            <nav aria-label="Portfolio sections" className="grid grid-cols-2 gap-1 rounded-md border border-border bg-secondary p-1 sm:grid-cols-3 lg:flex lg:flex-wrap lg:gap-0 lg:rounded-none lg:border-0 lg:border-b lg:bg-transparent lg:p-0">
                 {tabs.map(({ key, label }) => (
                     <button
                         key={key}
+                        type="button"
+                        aria-pressed={activeTab === key}
                         onClick={() => setActiveTab(key)}
-                        className={`px-3 py-2 text-xs sm:text-sm font-medium rounded transition-colors ${
+                        className={cn(
+                            "relative inline-flex items-center justify-center gap-1.5 rounded px-2.5 py-2 text-xs font-medium transition-colors sm:text-sm lg:-mb-px lg:rounded-none lg:border-b-2 lg:border-transparent lg:py-2.5",
                             activeTab === key
-                                ? "bg-background text-foreground shadow-sm"
-                                : "text-muted-foreground hover:text-foreground"
-                        }`}
+                                ? "bg-background text-foreground shadow-sm lg:border-foreground lg:bg-transparent lg:shadow-none"
+                                : "text-muted-foreground hover:text-foreground lg:hover:border-border",
+                            key === "main" && "font-semibold lg:mr-2 lg:after:absolute lg:after:-right-1 lg:after:h-4 lg:after:border-r lg:after:border-border",
+                        )}
                     >
+                        {key === "main" && <House size={13} aria-hidden="true" />}
                         {label}
                     </button>
                 ))}
             </nav>
 
             <div className="pt-6">
-                {reduceMotion ? tabContent[activeTab] : (
+                {reduceMotion ? content : (
                     <AnimatePresence mode="wait" initial={false}>
                         <motion.div
                             key={activeTab}
@@ -96,7 +88,7 @@ export default function Resume() {
                             exit={{ opacity: 0, y: 8 }}
                             transition={{ duration: 0.48, ease: [0.4, 0, 0.2, 1] }}
                         >
-                            {tabContent[activeTab]}
+                            {content}
                         </motion.div>
                     </AnimatePresence>
                 )}

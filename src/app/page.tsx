@@ -1,11 +1,11 @@
-'use client';
-
 import type { ReactNode } from 'react'
 import Image from 'next/image'
 import { FaLinkedin, FaGithub } from 'react-icons/fa'
 import { FaOrcid, FaXTwitter } from "react-icons/fa6";
 import { IoDocumentText } from "react-icons/io5";
 import Resume from './resume/resume';
+import Main from './resume/components/main/main';
+import { githubProfile, twitterProfile } from '@/lib/activity/profiles';
 import EmblemFilters from './resume/components/emblem-filters';
 import ThemeToggle from '@/components/theme-toggle';
 import IconLink from "@/components/icon-link";
@@ -69,13 +69,13 @@ function Sidebar() {
                     <FaLinkedin size={24} />
                 </IconLink>
                 <IconLink
-                    href="https://x.com/taehoon_hwang"
+                    href={twitterProfile}
                     label="X profile"
                 >
                     <FaXTwitter size={24} />
                 </IconLink>
                 <IconLink
-                    href="https://github.com/looooonk"
+                    href={githubProfile}
                     label="GitHub profile"
                 >
                     <FaGithub size={24} />
@@ -103,24 +103,15 @@ export default function Home() {
             <EmblemFilters />
             <ThemeToggle />
 
-            {/* Mobile: stacked layout */}
-            <div className="lg:hidden">
-                <div className="px-6 pt-10 pb-4 flex flex-col items-center">
-                    <Sidebar />
-                </div>
-                <Resume />
-            </div>
-
-            {/* Desktop: two-column layout with sticky sidebar */}
-            <div className="mx-auto hidden min-h-screen max-w-[88rem] lg:flex">
-                <aside className="w-80 xl:w-96 flex-shrink-0 border-r border-border">
-                    <div className="sidebar-scroll sticky top-0 h-screen overflow-y-auto flex items-start justify-center px-10 py-10">
+            <div className="mx-auto min-h-screen max-w-[88rem] lg:flex">
+                <aside className="lg:w-80 xl:w-96 lg:flex-shrink-0 lg:border-r lg:border-border">
+                    <div className="sidebar-scroll flex items-start justify-center px-6 pt-10 pb-4 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:px-10 lg:pb-10">
                         <Sidebar />
                     </div>
                 </aside>
 
-                <main className="flex-1 min-w-0 overflow-y-auto">
-                    <Resume />
+                <main className="min-w-0 flex-1">
+                    <Resume main={<Main />} />
                 </main>
             </div>
         </div>

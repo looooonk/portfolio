@@ -1,16 +1,9 @@
-@media (prefers-reduced-motion: no-preference) {
-    .item {
-        animation: fade-in 520ms ease-out backwards;
-    }
-
-    .item:first-child {
-        animation-duration: 280ms;
-    }
+.item {
+    composes: item from "./fade.module.css";
 }
 
-@keyframes fade-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
+.item:first-child {
+    --fade-duration: 280ms;
 }
 
 .entry {

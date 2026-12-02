@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
+import { gridDelay } from "./fade";
 import { ResumeList } from "./resume-entry";
 
 interface SkillCategory {
@@ -82,10 +83,10 @@ export default function Skills() {
         // Use the wrapped positions so each row starts while the row above is still fading in.
         const animations = Array.from(list.querySelectorAll("[data-skill]"), skill => {
             const { left, top } = skill.getBoundingClientRect();
-            const horizontalDelay = 180 * (left - bounds.left) / bounds.width;
-            const verticalDelay = 440 * (top - bounds.top) / bounds.height;
+            const x = (left - bounds.left) / bounds.width;
+            const y = (top - bounds.top) / bounds.height;
             return skill.animate([{ opacity: 0 }, { opacity: 1 }], {
-                delay: horizontalDelay + verticalDelay,
+                delay: gridDelay(x, y),
                 duration: 280,
                 easing: "ease-out",
                 fill: "backwards",
