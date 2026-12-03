@@ -72,6 +72,14 @@
         "emblem subtitle";
 }
 
+.illustratedHeader {
+    composes: header;
+    grid-template-columns: auto fit-content(100%) minmax(0, 1fr);
+    grid-template-areas:
+        "emblem title figure"
+        "emblem subtitle figure";
+}
+
 .emblem {
     --side-margin: 0.375rem;
     grid-area: emblem;

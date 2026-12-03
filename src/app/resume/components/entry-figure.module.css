@@ -1,0 +1,111 @@
+.slot {
+    grid-area: figure;
+    container-type: inline-size;
+    position: relative;
+}
+
+.thumbnail {
+    position: absolute;
+    inset-inline-end: 0;
+    bottom: calc(100% + 0.125rem);
+    width: 4.5rem;
+    height: 2rem;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid hsl(var(--muted-foreground) / 0.45);
+    border-radius: 2px;
+    cursor: zoom-in;
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Lift deep shadows on a light page and soften bright paper on a dark page. */
+.thumbnail::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: rgb(128 128 128 / 55%);
+    mix-blend-mode: lighten;
+}
+
+:global(.dark) .thumbnail::after {
+    mix-blend-mode: darken;
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+    .thumbnail::after {
+        content: none;
+    }
+}
+
+.thumbnail:hover,
+.thumbnail:focus-visible {
+    border-color: hsl(var(--foreground));
+}
+
+@media (min-width: 640px) {
+    .thumbnail {
+        width: 6.25rem;
+        height: 2.625rem;
+    }
+}
+
+/* Use the space beside a short heading. Long headings keep the full line. */
+@container (min-width: 8.25rem) {
+    .thumbnail {
+        bottom: auto;
+        top: -1.625rem;
+        width: 7.5rem;
+        height: 3.25rem;
+    }
+}
+
+.dialog {
+    margin: auto;
+    max-width: min(94vw, 60rem);
+    max-height: 92dvh;
+    padding: 0;
+    border: 1px solid hsl(var(--border));
+    border-radius: 3px;
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+}
+
+.dialog::backdrop {
+    background: rgb(0 0 0 / 0.72);
+}
+
+.figure > img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 72dvh;
+    margin-inline: auto;
+    object-fit: contain;
+}
+
+.figure figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid hsl(var(--border));
+    padding: 0.375rem 0.5rem 0.375rem 1rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+.figure a {
+    color: hsl(var(--muted-foreground));
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.figure button {
+    padding: 0.625rem;
+}

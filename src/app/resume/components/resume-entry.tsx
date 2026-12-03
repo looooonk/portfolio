@@ -1,6 +1,7 @@
 import { Children, type ReactNode, type Ref } from "react";
 import Image from "next/image";
 import IconLink from "@/components/icon-link";
+import EntryFigure, { type ResumeFigure } from "./entry-figure";
 import { emblems, type Organization } from "./emblems";
 import styles from "./timeline.module.css";
 import { itemStep } from "./fade";
@@ -18,6 +19,7 @@ interface ResumeEntryProps {
     range: string;
     status?: EntryStatus;
     emblem?: Organization;
+    figure?: ResumeFigure;
     titleLinks?: EntryLink[];
     subtitle?: ReactNode;
     subtitleLinks?: EntryLink[];
@@ -69,6 +71,7 @@ export default function ResumeEntry({
     range,
     status = range.endsWith(" - Present") ? "active" : "past",
     emblem,
+    figure,
     titleLinks,
     subtitle,
     subtitleLinks,
@@ -86,7 +89,7 @@ export default function ResumeEntry({
                     </span>
                 )}
             </p>
-            <div className={styles.header}>
+            <div className={figure ? styles.illustratedHeader : styles.header}>
                 {emblem && (
                     <Image
                         src={emblems[emblem]}
@@ -107,6 +110,7 @@ export default function ResumeEntry({
                         {subtitleLinks && <EntryLinks links={subtitleLinks} />}
                     </div>
                 )}
+                {figure && <EntryFigure title={title} figure={figure} />}
             </div>
             {children && <div className="mt-3">{children}</div>}
         </article>
