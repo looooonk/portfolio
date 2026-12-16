@@ -1,7 +1,7 @@
 import { Children, type ReactNode, type Ref } from "react";
 import Image from "next/image";
 import IconLink from "@/components/icon-link";
-import { emblems, type Organization } from "./emblems";
+import { emblemProps, type Organization } from "./emblems";
 import styles from "./timeline.module.css";
 import { itemStep } from "./fade";
 
@@ -89,11 +89,10 @@ export default function ResumeEntry({
             <div className={styles.header}>
                 {emblem && (
                     <Image
-                        src={emblems[emblem]}
+                        {...emblemProps(emblem)}
                         data-organization={emblem}
                         alt=""
-                        width={44}
-                        height={44}
+                        loading="eager"
                         className={styles.emblem}
                     />
                 )}

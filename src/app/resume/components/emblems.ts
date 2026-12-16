@@ -16,3 +16,7 @@ export const emblems = {
 } as const;
 
 export type Organization = keyof typeof emblems;
+
+export function emblemProps(organization: Organization) {
+    return { src: emblems[organization], width: 44, height: 44 };
+}

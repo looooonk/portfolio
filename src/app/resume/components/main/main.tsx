@@ -96,7 +96,7 @@ export default async function Main() {
                                         </div>
                                         {tweet.thumbnail && (
                                             <span className="relative mt-1 shrink-0">
-                                                <Image src={tweet.thumbnail} width={80} height={60} sizes="80px"
+                                                <Image src={tweet.thumbnail} width={80} height={60} sizes="80px" loading="eager"
                                                     className="h-[60px] w-20 rounded-sm border border-border object-cover"
                                                     alt={tweet.mediaLabel ?? ""} />
                                                 {tweet.mediaLabel === "Video" && (

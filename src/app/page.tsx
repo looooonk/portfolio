@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import Image from 'next/image'
+import portrait from '../../public/me.jpg'
 import { FaLinkedin, FaGithub } from 'react-icons/fa'
 import { FaOrcid, FaXTwitter } from "react-icons/fa6";
 import { IoDocumentText } from "react-icons/io5";
@@ -28,10 +29,11 @@ function Sidebar() {
         <div className="flex flex-col items-center lg:items-stretch space-y-5">
             <div className="lg:self-center">
                 <Image
-                    src="/me.jpg"
+                    src={portrait}
                     alt="Me!"
-                    width={220}
-                    height={220}
+                    sizes="(min-width: 640px) 200px, 180px"
+                    preload
+                    placeholder="blur"
                     className="object-cover w-[180px] h-[180px] sm:w-[200px] sm:h-[200px] rounded-sm grayscale-[20%]"
                 />
             </div>
