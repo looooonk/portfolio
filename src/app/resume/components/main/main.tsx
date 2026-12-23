@@ -5,6 +5,7 @@ import { FaGithub, FaXTwitter } from "react-icons/fa6";
 
 import { getCalendar, getCommits } from "@/lib/activity/github";
 import { githubProfile, githubUser, twitterProfile, twitterUser } from "@/lib/activity/profiles";
+import { savedTweets } from "@/lib/activity/saved-tweets";
 import { getTweets } from "@/lib/activity/twitter";
 import { itemStep } from "../fade";
 import fade from "../fade.module.css";
@@ -33,6 +34,10 @@ function Unavailable({ children }: { children: ReactNode }) {
 
 export default async function Main() {
     const [calendar, commits, tweets] = await Promise.allSettled([getCalendar(), getCommits(), getTweets()]);
+    for (const feed of [calendar, commits, tweets]) {
+        if (feed.status === "rejected") console.error("Activity feed unavailable:", feed.reason);
+    }
+    const recentTweets = tweets.status === "fulfilled" ? tweets.value : savedTweets;
 
     return (
         <section aria-labelledby="activity-title" className={`${styles.activity} pb-12`}>
@@ -83,34 +88,30 @@ export default async function Main() {
                         </h3>
                         <ProfileLink href={twitterProfile}>@{twitterUser}</ProfileLink>
                     </div>
-                    {tweets.status === "rejected" ? (
-                        <Unavailable>The Twitter feed is temporarily unavailable.</Unavailable>
-                    ) : (
-                        <ul className="divide-y divide-border">
-                            {tweets.value.map((tweet, index) => (
-                                <li key={tweet.url} className={fade.item} style={itemStep(index)}>
-                                    <a href={tweet.url} className="group flex items-start justify-between gap-3 py-3">
-                                        <div className="min-w-0">
-                                            <DateLabel date={tweet.date} />
-                                            <p className="mt-1 whitespace-pre-line break-words leading-snug group-hover:underline">{tweet.text || "View media"}</p>
-                                        </div>
-                                        {tweet.thumbnail && (
-                                            <span className="relative mt-1 shrink-0">
-                                                <Image src={tweet.thumbnail} width={80} height={60} sizes="80px" loading="eager"
-                                                    className="h-[60px] w-20 rounded-sm border border-border object-cover"
-                                                    alt={tweet.mediaLabel ?? ""} />
-                                                {tweet.mediaLabel === "Video" && (
-                                                    <span className="absolute inset-0 grid place-items-center" aria-hidden="true">
-                                                        <Play size={18} className="fill-white text-white drop-shadow" />
-                                                    </span>
-                                                )}
-                                            </span>
-                                        )}
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    )}
+                    <ul className="divide-y divide-border">
+                        {recentTweets.map((tweet, index) => (
+                            <li key={tweet.url} className={fade.item} style={itemStep(index)}>
+                                <a href={tweet.url} className="group flex items-start justify-between gap-3 py-3">
+                                    <div className="min-w-0">
+                                        <DateLabel date={tweet.date} />
+                                        <p className="mt-1 whitespace-pre-line break-words leading-snug group-hover:underline">{tweet.text || "View media"}</p>
+                                    </div>
+                                    {tweet.thumbnail && (
+                                        <span className="relative mt-1 shrink-0">
+                                            <Image src={tweet.thumbnail} width={80} height={60} sizes="80px" loading="eager"
+                                                className="h-[60px] w-20 rounded-sm border border-border object-cover"
+                                                alt={tweet.mediaLabel ?? ""} />
+                                            {tweet.mediaLabel === "Video" && (
+                                                <span className="absolute inset-0 grid place-items-center" aria-hidden="true">
+                                                    <Play size={18} className="fill-white text-white drop-shadow" />
+                                                </span>
+                                            )}
+                                        </span>
+                                    )}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
                 </section>
             </div>
         </section>
