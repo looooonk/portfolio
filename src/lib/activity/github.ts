@@ -48,7 +48,7 @@ export async function getCommits() {
         if (item.repository.private || seen.has(item.sha)) return false;
         seen.add(item.sha);
         return true;
-    }).slice(0, 6).map(item => ({
+    }).slice(0, 12).map(item => ({
         url: item.html_url,
         repository: item.repository.full_name,
         subject: item.commit.message.split("\n")[0],
